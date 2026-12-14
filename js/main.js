@@ -294,6 +294,25 @@
         observer.observe(h);
       });
     }
+
+    /* ------------------------------------------------------------------
+       8. Click-to-Reveal Email (anti-scraper: assembled only on click)
+       ------------------------------------------------------------------ */
+    document.querySelectorAll("[data-connect-email]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const user = ["i", "margariti"].join("");
+        const domain = ["gmail", "com"].join(".");
+        const addr = user + "@" + domain;
+
+        const link = document.createElement("a");
+        link.href = "mai" + "lto:" + addr;
+        link.textContent = addr;
+        link.className = "email-revealed";
+
+        btn.replaceWith(link);
+        link.focus();
+      });
+    });
   });
 
   function escapeHtml(str) {
