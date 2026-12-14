@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building My Own DJI Tello Android Flight App — Ioannis Margaritis</title>
+  <meta name="description" content="How TelloPilot — a native Kotlin + Jetpack Compose DJI Tello flight app with hardware H.264 decoding, offline ML Kit AI tracking, 0xCC binary protocol, and PS5 DualSense control — came together, plus the four field bugs hit on the first test flights.">
+  <meta property="og:title" content="Building My Own DJI Tello Android Flight App — And Flying It with a PS5 DualSense Controller">
+  <meta property="og:description" content="Native Kotlin + Jetpack Compose flight controller for the DJI Tello with 0xCC binary protocol, offline AI tracking, PS5 DualSense integration, and real-world flight test bug fixes.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f513f'/%3E%3Cpath d='M16 5L9.5 14h3.2L8 21.5h6.5V27h3v-5.5H24L19.3 14h3.2L16 5z' fill='%23f6f5f0'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L6.5 10.5h3L5 17.5h5.75V22h2.5v-4.5H19l-4.5-7h3L12 2z"/>
+          </svg>
+        </span>
+        <span>Ioannis Margaritis</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="../index.html#background">Background</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#expertise">Expertise</a></li>
+          <li><a href="index.html" class="active">Blog <span class="nav-badge" data-post-count>2</span></a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="container">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>TelloPilot &amp; PS5 DualSense</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="post-tags" style="margin-top: 0;">
+          <span class="tag tag-accent">Hardware &amp; Mobile</span>
+          <span class="tag">Android</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">DJI Tello</span>
+          <span class="tag">PS5 DualSense</span>
+        </div>
+
+        <h1>Building My Own DJI Tello Android Flight App &mdash; And Flying It with a PS5 DualSense Controller</h1>
+
+        <div class="article-byline">
+          <span>By <strong style="color: var(--text);">Ioannis Margaritis</strong></span>
+          <span>&middot;</span>
+          <time datetime="2026-12-14">December 14, 2026</time>
+          <span>&middot;</span>
+          <span>7 min read</span>
+        </div>
+      </header>
+
+      <div class="article-layout">
+
+        <!-- Main Article Body -->
+        <article class="prose" data-article-body>
+
+          <p class="lead">
+            The <strong>DJI / Ryze Tello</strong> is still one of the most fun, hackable 80-gram drones ever made. The catch? The official mobile app has been discontinued and left behind by modern Android updates, and flying a drone with glass touchscreen thumbs only goes so far.
+          </p>
+
+          <p>
+            So I set out to create <strong>TelloPilot</strong> &mdash; a native Android (<strong>Kotlin + Jetpack Compose</strong>) flight controller from scratch that matches (and goes beyond) the official app: live 720p hardware-decoded FPV video, photo/MP4 capture, offline on-device AI tracking, low-level binary protocol features, and <strong>PlayStation 5 DualSense</strong> control.
+          </p>
+
+          <p>
+            Here is how the app is put together, how I connected my PS5 controller to Android, and the real-world bugs that surfaced on the first test flights.
+          </p>
+
+          <!-- Section 1 -->
+          <h2 id="architecture-overview">1. Architecture Overview</h2>
+
+          <p>
+            The Tello creates its own local Wi-Fi access point (<code>TELLO-XXXXXX</code>, IP <code>192.168.10.1</code>) with no internet connection. Everything happens over raw UDP:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Standard SDK Mode (UDP <code>8889</code> / <code>8890</code> / <code>11111</code>):</strong>
+              <ul>
+                <li><code>8889</code>: Bidirectional ASCII commands (<code>command</code>, <code>takeoff</code>, <code>land</code>, <code>flip</code>, <code>streamon</code>) and fire-and-forget <code>rc a b c d</code> stick vectors.</li>
+                <li><code>8890</code>: ~10 Hz telemetry push (<code>pitch</code>, <code>roll</code>, <code>yaw</code>, <code>h</code>, <code>tof</code>, <code>bat</code>, <code>temph</code>, <code>time</code>).</li>
+                <li><code>11111</code>: Raw H.264 Annex-B video packets (960&times;720 @ 30 fps).</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Official Binary Mode (<code>0xCC</code> on UDP <code>8889</code> / <code>6038</code>):</strong>
+              <ul>
+                <li>The app also implements the reverse-engineered <code>0xCC</code> binary protocol (complete with DJI&rsquo;s CRC-8/CRC-16 checksums and 11-bit bit-packed <code>0x0050</code> stick packets).</li>
+                <li>Switching to Binary Mode in Settings unlocks features the text SDK doesn&rsquo;t expose: <strong>true 5MP raw sensor JPEG downloads</strong> (<code>0x0030</code> + chunked transfer <code>0x0062/0x0063/0x0064</code>), <strong>Throw &amp; Go</strong>, <strong>Palm Land</strong>, <strong>8D diagonal flips</strong>, <strong>Exposure (EV)</strong>, <strong>Video Bitrate</strong>, <strong>Max Altitude up to 30m</strong>, and <strong>Wi-Fi SSID/password changes</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Clean Inline Architecture Diagram -->
+          <figure class="diagram-card">
+            <svg viewBox="0 0 780 236" width="100%" role="img" aria-label="TelloPilot architecture diagram connecting PS5 DualSense, Android app, and DJI Tello over local UDP Wi-Fi">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+                </marker>
+              </defs>
+              <g font-family="JetBrains Mono, monospace" font-size="11">
+                <!-- PS5 DualSense Box -->
+                <rect x="10" y="56" width="148" height="122" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                <text x="84" y="84" text-anchor="middle" fill="var(--text)" font-weight="600" font-size="12">PS5 DualSense</text>
+                <text x="84" y="108" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Bluetooth / USB-C</text>
+                <text x="84" y="128" text-anchor="middle" fill="var(--text-muted)" font-size="10">30 Hz RC sticks</text>
+                <text x="84" y="148" text-anchor="middle" fill="var(--text-muted)" font-size="10">API 31+ Haptics</text>
+
+                <!-- Arrow Controller <-> Phone -->
+                <line x1="162" y1="117" x2="206" y2="117" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+                <!-- Android TelloPilot Box -->
+                <rect x="210" y="16" width="300" height="202" rx="12" fill="var(--bg-tint)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="360" y="42" text-anchor="middle" fill="var(--accent)" font-weight="600" font-size="12">TelloPilot (Kotlin + Compose)</text>
+
+                <rect x="226" y="56" width="268" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--border)"/>
+                <text x="360" y="77" text-anchor="middle" fill="var(--text)" font-size="9.8">MediaCodec H.264 &rarr; TextureView / MP4</text>
+
+                <rect x="226" y="98" width="268" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--border)"/>
+                <text x="360" y="119" text-anchor="middle" fill="var(--text)" font-size="9.8">Offline ML Kit + ZNCC Tracker (PD)</text>
+
+                <rect x="226" y="140" width="268" height="34" rx="6" fill="var(--bg-elevated)" stroke="var(--border)"/>
+                <text x="360" y="161" text-anchor="middle" fill="var(--text)" font-size="9.8">IO TX Executor &middot; Subnet-Bound UDP</text>
+
+                <text x="360" y="200" text-anchor="middle" fill="var(--text-muted)" font-size="9.8">192.168.10.x WifiNetworkSpecifier</text>
+
+                <!-- Arrows Phone <-> Drone -->
+                <line x1="514" y1="74" x2="606" y2="74" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                <text x="560" y="65" text-anchor="middle" fill="var(--accent)" font-size="9.5">UDP 8889</text>
+
+                <line x1="606" y1="117" x2="516" y2="117" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
+                <text x="560" y="108" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">UDP 8890</text>
+
+                <line x1="606" y1="158" x2="516" y2="158" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
+                <text x="560" y="149" text-anchor="middle" fill="var(--accent-warm)" font-size="9.5">11111 / 6038</text>
+
+                <!-- DJI Tello Box -->
+                <rect x="610" y="42" width="160" height="148" rx="10" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                <text x="690" y="70" text-anchor="middle" fill="var(--text)" font-weight="600" font-size="12">DJI / Ryze Tello</text>
+                <text x="690" y="94" text-anchor="middle" fill="var(--accent)" font-size="10">192.168.10.1</text>
+                <text x="690" y="116" text-anchor="middle" fill="var(--text-secondary)" font-size="10">ASCII SDK &amp; 0xCC</text>
+                <text x="690" y="138" text-anchor="middle" fill="var(--text-muted)" font-size="10">10 Hz Telemetry</text>
+                <text x="690" y="160" text-anchor="middle" fill="var(--text-muted)" font-size="10">720p H.264 / 5MP</text>
+              </g>
+            </svg>
+            <figcaption>TelloPilot dataflow: DualSense input &amp; subnet-bound UDP channels between Android and <code>192.168.10.1</code>.</figcaption>
+          </figure>
+
+          <h3>Why Native Kotlin + Jetpack Compose?</h3>
+
+          <p>
+            Cross-platform stacks still need native code for raw UDP sockets, Android network binding, and hardware H.264 decoding. Going pure <strong>Kotlin + Jetpack Compose</strong> unlocked:
+          </p>
+
+          <ol>
+            <li>
+              <strong>Zero-copy low-latency H.264 decoding</strong> using Android&rsquo;s <code>MediaCodec</code> (<code>video/avc</code>, <code>KEY_LOW_LATENCY = 1</code>) rendering straight onto a 4:3 aspect-preserved <code>TextureView</code>.
+            </li>
+            <li>
+              <strong>Instant photos &amp; zero-transcode MP4 video recording:</strong> <code>TextureView.getBitmap()</code> grabs instant 720p snapshots (while Binary Mode downloads untouched 5MP JPEGs), and <code>MediaMuxer</code> writes incoming H.264 NAL units directly into <code>.mp4</code> files in <code>Movies/TelloPilot</code> with zero CPU re-encoding.
+            </li>
+            <li>
+              <strong>100% Offline On-Device AI:</strong> Because the phone is on the Tello&rsquo;s offline Wi-Fi, cloud AI isn&rsquo;t an option. Bundling <strong>Google ML Kit</strong> (<code>face-detection</code> + <code>pose-detection</code>) alongside a lightweight pure-Kotlin visual patch tracker (ZNCC) enabled:
+              <ul>
+                <li><strong>Face / Person Follow (ActiveTrack)</strong> with a smooth PD flight controller (yaw, altitude, distance) and instant manual stick takeover.</li>
+                <li><strong>Tap-to-Track</strong> for locking onto any arbitrary object on the video feed.</li>
+                <li><strong>Gesture Selfie (3-2-1):</strong> Raising a hand or smiling triggers a visual + spoken countdown and snaps a photo automatically.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Field-flight polish:</strong> Android Text-to-Speech voice alerts (low battery milestones, takeoff/land, weak Wi-Fi), automatic H.264 stream stall recovery, auto-reconnect, a built-in <strong>Flight Simulator / Demo Mode</strong> for testing indoors, and a one-tap <strong>Clean FPV Mode</strong> that hides virtual joysticks when flying with a gamepad.
+            </li>
+          </ol>
+
+          <!-- Section 2 -->
+          <h2 id="ps5-dualsense">2. Connecting a PS5 DualSense Controller to Android</h2>
+
+          <p>
+            Flying a mini-drone with physical thumbsticks transforms the entire experience&mdash;especially when you snap the phone onto the controller with a &euro;5 PS5 phone mount clip.
+          </p>
+
+          <h3>Step A: Pairing a DualSense Already Linked to a PS5</h3>
+
+          <p>There are three ways to connect a DualSense to Android:</p>
+
+          <ol>
+            <li>
+              <strong>Classic Bluetooth Pairing (works on every DualSense):</strong>
+              <ul>
+                <li>Unplug any USB cable and turn the controller completely off (hold <strong>PS</strong> for ~10 seconds until all LEDs turn off).</li>
+                <li>Hold <strong>Create (Share)</strong> <em>(the small button to the left of the touchpad)</em> <strong>+ PS</strong> together for 4&ndash;5 seconds until the light bar flashes <strong>rapid double-blue continuously</strong>.</li>
+                <li>On Android, open <strong>Settings &rarr; Bluetooth &rarr; Pair new device</strong> and select <code>DualSense Wireless Controller</code> (or <code>Wireless Controller</code>).</li>
+                <li><em>(When you want to use it on your PS5 again, just plug it into the PS5 via USB for 2 seconds and press <strong>PS</strong>.)</em></li>
+              </ul>
+            </li>
+            <li>
+              <strong>Multi-Device Pairing (requires updated DualSense firmware):</strong>
+              <ul>
+                <li>Update the controller&rsquo;s firmware via your PS5 (<strong>Settings &rarr; Accessories &rarr; Controller &rarr; Device Software</strong>) or on Windows using Sony&rsquo;s official <strong>PlayStation Accessories</strong> app.</li>
+                <li>With the controller off and unplugged, hold <strong>&#9675; + PS</strong> for 6+ seconds to pair Android into Slot 2 while keeping your PS5 on Slot 1 (<strong>&#9651; + PS</strong>).</li>
+              </ul>
+            </li>
+            <li>
+              <strong>USB-C to USB-C Cable:</strong>
+              <ul>
+                <li>Plug directly into your Android phone for instant zero-latency control without touching your PS5 Bluetooth pairing.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Step B: Handling PS5 DualSense Quirks in Android Code</h3>
+
+          <p>
+            Supporting a DualSense cleanly in an Android Compose app takes a bit more care than reading generic <code>MotionEvent</code> axes:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Touchpad sub-device filtering:</strong> Android actually exposes a PS5 DualSense as <em>two</em> input devices: <code>"DualSense Wireless Controller"</code> and <code>"DualSense Wireless Controller Touchpad"</code>. Filtering out <code>"Touchpad"</code> devices prevents accidental brushes from hijacking controller detection.
+            </li>
+            <li>
+              <strong>Intercepting events before Compose focus:</strong> Overriding <code>dispatchKeyEvent</code> and <code>dispatchGenericMotionEvent</code> in <code>MainActivity</code> ensures D-Pad and face buttons fly the drone instead of moving UI focus rings&mdash;and consuming <code>ACTION_UP</code> on <code>KEYCODE_BUTTON_B</code> stops the <strong>&#9675; (Circle)</strong> button from triggering Android&rsquo;s Back gesture mid-flight.
+            </li>
+            <li>
+              <strong>Android 12+ vs Legacy Layouts:</strong> Android 12+ maps DualSense natively (<code>&#10005; = BUTTON_A</code>, <code>&#9675; = BUTTON_B</code>, <code>&#9633; = BUTTON_X</code>, <code>&#9651; = BUTTON_Y</code>), while older Android 10&ndash;11 ROMs sometimes fall back to <code>hid-generic</code> with shifted buttons/triggers. Settings includes a <strong>Profile Switch</strong> plus a <strong>Safe Live Controller Tester</strong> (where flight commands are locked while you verify sticks, triggers, and buttons).
+            </li>
+            <li>
+              <strong>DualSense Haptic Rumble:</strong> On Android 12+ (<code>API 31+</code>), <code>InputDevice.vibratorManager</code> sends crisp haptic pulses to the DualSense on takeoff, landing, photo capture, flips, and emergency stop.
+            </li>
+          </ul>
+
+          <p>Here is the flight control map:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PS5 DualSense Control</th>
+                  <th>Flight Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Left / Right Sticks</strong></td>
+                  <td>Flight (Mode 2 / Mode 1, Deadzone, Sensitivity &amp; Expo)</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key ps-cross">&#10005;</span> <strong>Cross</strong> or <strong>Options</strong></td>
+                  <td>Takeoff / Land</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key ps-circle">&#9675;</span> <strong>Circle</strong></td>
+                  <td>Abort EZ Shot &amp; Hover</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key ps-square">&#9633;</span> <strong>Square</strong></td>
+                  <td>Take Photo (5MP in Binary Mode / 720p in SDK Mode)</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key ps-triangle">&#9651;</span> <strong>Triangle</strong></td>
+                  <td>Start / Stop MP4 Video Recording</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key">L1</span> / <span class="ps-key">R1</span></td>
+                  <td>Toggle <code>SLOW</code> / <code>FAST</code> Speed Mode</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key">D-Pad</span> <strong>(&uarr; &darr; &larr; &rarr;)</strong></td>
+                  <td>4-Way Flips (when airborne &amp; &ge;50% battery)</td>
+                </tr>
+                <tr>
+                  <td><span class="ps-key">L2</span> + <span class="ps-key">R2</span> <strong>together</strong></td>
+                  <td>Emergency Motor Stop</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Section 3 -->
+          <h2 id="first-flight-bugs">3. Four Real-World Bugs Hit on the First Flight (And How They Were Fixed)</h2>
+
+          <p>
+            Unit tests are great, but nothing beats powering up the real drone in your living room. These four issues only showed up on live hardware:
+          </p>
+
+          <div class="bug-card">
+            <h3><span class="bug-num">Bug #1</span> The Android &ldquo;No-Internet Wi-Fi&rdquo; Routing Trap</h3>
+            <p>
+              When Android connects to <code>TELLO-XXXXXX</code>, it sees no internet and often routes outgoing UDP packets over 4G/5G cellular data instead. Even worse, when using Android 10+&rsquo;s <code>WifiNetworkSpecifier</code> picker, disconnecting from your home Wi-Fi in the background can trigger passive <code>NetworkCallback.onLost()</code> events.
+            </p>
+            <div class="bug-fix">
+              <p>
+                <strong>Fix:</strong> Track the <code>WifiNetworkSpecifier</code> network separately from passive Wi-Fi callbacks, inspect <code>LinkProperties</code> to explicitly prefer the <code>192.168.10.x</code> Tello subnet, and bind both the process (<code>bindProcessToNetwork</code>) and every <code>DatagramSocket</code> (<code>network.bindSocket</code>) to that network.
+              </p>
+            </div>
+          </div>
+
+          <div class="bug-card">
+            <h3><span class="bug-num">Bug #2</span> Live Video Worked, Yet Takeoff Immediately Said &ldquo;No Response&rdquo;</h3>
+            <p>
+              During the very first real-drone test, the Tello connected and streamed live 720p video smoothly&mdash;yet pressing <strong>Takeoff</strong> immediately failed with <code>"no response"</code>.
+            </p>
+            <p>
+              <strong>Root cause:</strong> <code>connect()</code> ran inside <code>withContext(Dispatchers.IO)</code>, so <code>command</code> and <code>streamon</code> succeeded. Meanwhile, <code>takeoff()</code>, <code>land()</code>, and the joystick <code>sendRc()</code> loop were invoked from <code>viewModelScope.launch</code> (<strong>Main UI thread</strong>), triggering Android&rsquo;s <code>NetworkOnMainThreadException</code> inside a <code>try/catch</code>.
+            </p>
+            <div class="bug-fix">
+              <p>
+                <strong>Fix:</strong> Moved all command sends onto <code>Dispatchers.IO</code> and all high-frequency RC packets onto a dedicated single-threaded background TX executor, with explicit TX error logging in the in-app command console.
+              </p>
+            </div>
+          </div>
+
+          <div class="bug-card">
+            <h3><span class="bug-num">Bug #3</span> Stuck on &ldquo;LAND&rdquo; After Bumping Into a Wall</h3>
+            <p>
+              After bumping an obstacle (causing Tello&rsquo;s motors to auto-shutoff) or hitting Emergency Stop, the cockpit stayed stuck on <strong>LAND</strong> and wouldn&rsquo;t offer <strong>Takeoff</strong> again.
+            </p>
+            <p>
+              <strong>Root cause:</strong> The initial airborne check included <code>flightTimeSec &gt; 0</code>. On real Tello hardware, <code>time:</code> is <em>cumulative</em> flight time since power-on&mdash;it never resets to zero after landing or crashing.
+            </p>
+            <div class="bug-fix">
+              <p>
+                <strong>Fix:</strong> Detect active flight by checking whether <code>time:</code> is actively incrementing (freezing for &gt;2.2s means motors stopped), use the hardware <code>emSky</code> flag in Binary Mode, reset immediately on <code>STOP</code>/<code>LAND</code>, and automatically send a fresh <code>"command"</code> re-arm packet if the Tello needs it before the next takeoff.
+              </p>
+            </div>
+          </div>
+
+          <div class="bug-card">
+            <h3><span class="bug-num">Bug #4</span> Sluggish DualSense Thumbsticks</h3>
+            <p>At first, the PS5 sticks felt weirdly heavy and unresponsive. Doing the math revealed why:</p>
+            <ul>
+              <li><code>SLOW</code> mode capped output at <code>50%</code></li>
+              <li>A steep cubic expo curve (<code>0.45x + 0.55x&sup3;</code>) crushed half-stick deflection in half again</li>
+              <li>Android&rsquo;s <code>MotionRange.flat</code> plus an 8% app deadzone ate the start of travel</li>
+              <li>Half-stick input was outputting only <code>rc 12</code> (out of <code>100</code>), which barely moves a Tello!</li>
+            </ul>
+            <div class="bug-fix">
+              <p>
+                <strong>Fix:</strong> Bumped the RC loop to <strong>30 Hz</strong> with <code>@Volatile</code> cross-thread stick sync, softened the curve to <code>0.72x + 0.28x&sup3;</code>, raised <code>SLOW</code> to <code>65%</code>, capped Android&rsquo;s hardware flat zone at <code>0.05</code>, and added a <strong>Stick Sensitivity (<code>60%&ndash;150%</code>)</strong> slider in Settings.
+              </p>
+            </div>
+          </div>
+
+          <!-- Section 4 -->
+          <h2 id="final-thoughts">Final Thoughts</h2>
+
+          <div class="reflection-box">
+            <p>
+              Here is the honest twist behind everything above: <strong>Gemini built the entire app, wrote the networking, H.264 decoder, offline AI tracker, <code>0xCC</code> binary protocol, PS5 DualSense integration, and even tracked down and fixed every single field bug we hit during live flight tests.</strong>
+            </p>
+            <p>
+              To be completely transparent, I was genuinely surprised when the drone connected, streamed live 720p video, took off, and flew smoothly off my PS5 DualSense controller. Everything actually worked.
+            </p>
+            <p>
+              In fact, the real reason I wrote this blog post wasn&rsquo;t just to showcase a cool Tello side project &mdash; it was so <strong>I could pause, break it all down, and truly understand for myself what Gemini just achieved under the hood</strong>, from Android Wi-Fi subnet binding and <code>MediaCodec</code> pipelines to <code>0xCC</code> binary CRC framing and gamepad input handling.
+            </p>
+            <p>
+              Next on my desk: clipping my phone onto the DualSense with a &euro;5 controller mount, picking up a couple of spare 1100mAh batteries + a 3-in-1 USB charger, and taking this little drone outdoors!
+            </p>
+          </div>
+
+          <!-- Previous / Next Entry Navigation -->
+          <nav class="post-nav" aria-label="More blog entries">
+            <a class="post-nav-card" href="reviving-decade-old-motorola-phones.html">
+              <span class="post-nav-label">Next Entry &rarr;</span>
+              <span class="post-nav-title">Breathing New Life Into Decade-Old Motorola Phones: From Drawer Junk to Custom iPod &amp; De-Googled LineageOS</span>
+            </a>
+          </nav>
+
+          <!-- Author Card & Navigation -->
+          <div class="author-card">
+            <div class="author-info">
+              <h3>Written by Ioannis Margaritis</h3>
+              <p>
+                Head of Development &amp; Solution Architect in Athens, Greece. Designing cloud and enterprise Java systems by day; exploring mountain forests and tinkering with hardware &amp; AI by weekend.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-secondary" href="index.html">&larr; All Blog Entries</a>
+              <a class="btn btn-primary" href="../index.html#background">About Me</a>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Sticky Desktop Table of Contents -->
+        <aside class="toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul>
+            <li><a href="#architecture-overview">1. Architecture Overview</a></li>
+            <li><a href="#ps5-dualsense">2. PS5 DualSense Setup</a></li>
+            <li><a href="#first-flight-bugs">3. Four First-Flight Bugs</a></li>
+            <li><a href="#final-thoughts">Final Thoughts</a></li>
+          </ul>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; Ioannis Margaritis &middot; margashome.github.io</span>
+        <span>
+          <a href="../index.html">Home</a> &middot;
+          <a href="index.html">Blog</a> &middot;
+          <a href="https://github.com/margashome" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/posts.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

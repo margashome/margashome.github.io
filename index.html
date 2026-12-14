@@ -1,55 +1,725 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>
-<html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>
-<html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>
-<html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!-->
-<html class="no-js"> <!--<![endif]-->
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ioannis Margaritis — Solution Architect &amp; Field Notes</title>
+  <meta name="description" content="Personal website and technical blog of Ioannis (Giannis) Margaritis — Head of Development &amp; Solution Architect in Athens, Greece. Cloud architectures, enterprise Java, and side projects.">
+  <meta property="og:title" content="Ioannis Margaritis — Solution Architect &amp; Field Notes">
+  <meta property="og:description" content="Background, enterprise architecture journey, technical writing, and mountain forest photography.">
+  <meta property="og:type" content="website">
 
-    <!-- Meta-Information -->
-    <title>Personal Blog</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="description" content="Margashome Blog">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Inline SVG Favicon (Fir Tree Monogram) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f513f'/%3E%3Cpath d='M16 5L9.5 14h3.2L8 21.5h6.5V27h3v-5.5H24L19.3 14h3.2L16 5z' fill='%23f6f5f0'/%3E%3C/svg%3E">
 
-    <!-- Vendor: Bootstrap Stylesheets http://getbootstrap.com -->
-    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Our Website CSS Styles -->
-    <link rel="stylesheet" href="css/main.css">
-	
+  <link rel="stylesheet" href="css/main.css">
 </head>
-<body ng-app="blogApp">
-<!--[if lt IE 7]>
-<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade
-    your browser</a> to improve your experience.</p>
-<![endif]-->
+<body>
 
-<!-- Our Website Content Goes Here -->
-<div ng-include='"templates/header.html"'></div>
-<div ng-include='"templates/carousel.html"'></div>
-<div ng-view></div>
-<div ng-include='"templates/footer.html"'></div>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L6.5 10.5h3L5 17.5h5.75V22h2.5v-4.5H19l-4.5-7h3L12 2z"/>
+          </svg>
+        </span>
+        <span>Ioannis Margaritis</span>
+      </a>
 
-<!-- Vendor: Javascripts -->
-<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="#background" class="active">Background</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="blog/index.html">Blog <span class="nav-badge" data-post-count>2</span></a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-<!-- Vendor: Angular, followed by our custom Javascripts -->
-<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.18/angular.min.js"></script>
-<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.18/angular-route.min.js"></script>
-<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.18/angular-resource.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/0.10.0/ui-bootstrap-tpls.min.js"></script>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
 
-<!-- Our Website Javascripts -->
-<script src="js/main.js"></script>
-<script src="js/services.js"></script>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+
+    <!-- Hero Panoramic Highland Fir Vista -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="sr-only">Ioannis Margaritis &mdash; Solution Architect &amp; Field Notes</h1>
+        <div class="panorama-frame">
+          <img src="pics/hunting3.jpg" alt="Wind-sculpted Greek fir tree framing a misty highland limestone ridge" width="1168" height="331">
+          <div class="panorama-scrim" aria-hidden="true"></div>
+          <div class="panorama-caption">
+            <span class="panorama-pill">Highland Fir &middot; Greece</span>
+            <span class="panorama-pill">Systems &amp; Trails</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Blog Entry Spotlight -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Latest from the Blog</span>
+            <h2 class="section-title">Field Notes &amp; Builds</h2>
+          </div>
+          <a class="btn btn-ghost" href="blog/index.html">Browse all entries &rarr;</a>
+        </div>
+
+        <article class="featured-post" id="home-featured-post">
+          <div>
+            <div class="post-meta-row">
+              <span class="tag tag-accent">Retro Tech &amp; Android</span>
+              <span>December 14, 2026</span>
+              <span>&middot;</span>
+              <span>6 min read</span>
+            </div>
+            <h3>
+              <a href="blog/reviving-decade-old-motorola-phones.html">
+                Breathing New Life Into Decade-Old Motorola Phones: From Drawer Junk to Custom iPod &amp; De-Googled LineageOS
+              </a>
+            </h3>
+            <p>
+              How two forgotten Moto G smartphones from 2015 and 2016 were transformed into a custom 52.8 KB native iPod Classic MP3 player and a clean, de-Googled LineageOS + microG phone&mdash;all over a single USB cable.
+            </p>
+            <div class="post-tags">
+              <span class="tag">Android</span>
+              <span class="tag">Motorola</span>
+              <span class="tag">iPod</span>
+              <span class="tag">LineageOS</span>
+              <span class="tag">microG</span>
+              <span class="tag">ADB / Fastboot</span>
+              <span class="tag">Retro Tech</span>
+              <span class="tag">AI-Assisted Dev</span>
+            </div>
+          </div>
+
+          <div class="featured-post-aside">
+            <ul class="spec-list">
+              <li><span class="spec-key">Moto G3 (2015)</span><span class="spec-val">52.8 KB Native MotoPod</span></li>
+              <li><span class="spec-key">Storage Freed</span><span class="spec-val">266 MB &rarr; 3.0 GB</span></li>
+              <li><span class="spec-key">Moto G4 (2016)</span><span class="spec-val">LineageOS 14.1 + microG</span></li>
+              <li><span class="spec-key">Workflow</span><span class="spec-val">100% Over USB (ADB / Fastboot)</span></li>
+            </ul>
+            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-primary" href="blog/reviving-decade-old-motorola-phones.html">Read article &rarr;</a>
+              <a class="btn btn-secondary" href="blog/index.html">All entries</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="recent-posts-grid" id="home-recent-posts">
+          <article class="recent-post-card">
+            <div class="post-meta-row" style="margin-bottom: 8px;">
+              <span class="tag tag-accent">Hardware &amp; Mobile</span>
+              <span>December 14, 2026</span>
+              <span>&middot;</span>
+              <span>7 min read</span>
+            </div>
+            <h3>
+              <a href="blog/tello-pilot-ps5-dualsense.html">
+                Building My Own DJI Tello Android Flight App &mdash; And Flying It with a PS5 DualSense Controller
+              </a>
+            </h3>
+            <p>
+              Creating TelloPilot &mdash; a native Kotlin + Jetpack Compose flight controller with raw UDP &amp; 0xCC binary protocol support, hardware H.264 decoding, offline ML Kit tracking, PS5 DualSense control, and the four real-world bugs hit on the first test flights.
+            </p>
+            <a class="read-more" href="blog/tello-pilot-ps5-dualsense.html">Read entry &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background / Profile & Education -->
+    <section class="section section-divider" id="background">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Profile</span>
+            <h2 class="section-title">Background &amp; Engineering Philosophy</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <p>
+              I am a results-driven <strong>Solution Architect</strong> and <strong>Head of Development</strong> with over 15 years of hands-on experience designing, modernizing, and delivering scalable, high-performance enterprise platforms.
+            </p>
+            <p>
+              My core focus spans <strong>cloud architectures (OCI and Microsoft Azure)</strong>, microservices, and complex cross-border integrations, anchored by deep expertise in the <strong>Java, Spring, Quarkus, React, and Oracle</strong> ecosystems. Over the years I have led cross-functional engineering teams on national-scale initiatives &mdash; from EU Customs pre-arrival and transit systems (ICS2, NCTS5, EMCS) and Greek grid operator (IPTO / ADMIE) modernization to national electronic health records and public revenue platforms across Europe, the Middle East, and Africa.
+            </p>
+            <p style="margin-bottom: 0;">
+              I care deeply about aligning technical strategy with real operational outcomes: optimizing system performance, hardening security, and mentoring engineering teams through architecture reviews, clean abstractions, and pragmatic delivery practices.
+            </p>
+          </div>
+
+          <aside class="card">
+            <div class="info-stack">
+              <div>
+                <div class="info-block-label">Education</div>
+                <div class="info-block-title">Technical University of Crete</div>
+                <p class="info-block-sub">Diploma in Electronic &amp; Computer Engineering &middot; 1999&ndash;2005 (Grade: 7.26)</p>
+              </div>
+              <div class="info-divider"></div>
+              <div>
+                <div class="info-block-label">Professional Membership</div>
+                <div class="info-block-title">Technical Chamber of Greece (TEE-TCG)</div>
+                <p class="info-block-sub">Licensed Engineer since August 2005</p>
+              </div>
+              <div class="info-divider"></div>
+              <div>
+                <div class="info-block-label">Languages</div>
+                <div class="info-block-title">Greek &amp; English</div>
+                <p class="info-block-sub">Greek (Native) &middot; English (Michigan Proficiency)</p>
+              </div>
+              <div class="info-divider"></div>
+              <div>
+                <div class="info-block-label">Based In</div>
+                <div class="info-block-title">Athens, Greece</div>
+                <p class="info-block-sub">Leading teams across national &amp; international programs</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Experience Timeline -->
+    <section class="section section-divider" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Career Journey</span>
+            <h2 class="section-title">Work Experience &amp; Flagship Systems</h2>
+            <p class="section-subtitle">
+              From early JEE integration platforms to leading cloud-native national infrastructure across Greece, Europe, the Middle East, and Africa.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+
+          <!-- Planet S.A. -->
+          <article class="role-card is-current">
+            <div class="role-header">
+              <h3 class="role-company">Planet S.A.</h3>
+              <span class="role-period">03/2023 &ndash; Present</span>
+            </div>
+            <div class="role-title">Head of Development &ndash; Solution Architect</div>
+
+            <div class="project-grid">
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Talos &mdash; IAPR Greece (Greek Customs)</span>
+                  <span class="project-dates">11/2025 &ndash; Present</span>
+                </div>
+                <p class="project-desc">
+                  Commercial vehicles and shipping containers monitoring platform enhancing operational visibility in Greek Customs. Leading system architecture and team coordination for the Risk Analysis subsystem, monitoring, and end-to-end integrations.
+                </p>
+                <div class="project-tech">Microservices &middot; Spring &middot; JPA &middot; React &middot; Docker &middot; Azure &middot; MS SQL Server &middot; OpenSearch &middot; CheckMK</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">IPTO (ADMIE) Performance Evaluation System</span>
+                  <span class="project-dates">06/2023 &ndash; Present</span>
+                </div>
+                <p class="project-desc">
+                  Enterprise web platform for Greece&rsquo;s Independent Power Transmission Operator enabling annual employee performance tracking and reporting, replacing SAP SuccessFactors. Leading architecture and delivery team.
+                </p>
+                <div class="project-tech">Microservices &middot; Spring &middot; JPA &middot; React &middot; Docker &middot; OCI &middot; Oracle Autonomous DB</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">IPTO (ADMIE) Framework Agreement</span>
+                  <span class="project-dates">03/2023 &ndash; Present</span>
+                </div>
+                <p class="project-desc">
+                  Architecting and delivering the e-invoice broker connecting IPTO SAP with GSIS Broker (KED), <em>iptometrics</em>, <em>RTBMU</em>, and the <em>openData</em> rewrite from Oracle APEX, alongside React, Security, and Spring trainings and code reviews.
+                </p>
+                <div class="project-tech">Microservices &middot; Spring &middot; Spring Batch &middot; JPA &middot; React &middot; OpenSearch &middot; Logstash &middot; Docker &middot; OCI &middot; Oracle Autonomous DB</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Import Control System 2 (ICS2 R2/R3) &mdash; Romanian Customs</span>
+                  <span class="project-dates">11/2023 &ndash; 12/2025</span>
+                </div>
+                <p class="project-desc">
+                  EU pre-arrival security and safety system collecting advance cargo data for all goods entering the EU. Led integration with the EU Common Repository and customs officers&rsquo; backend platform.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; JBoss AS &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Land Registration Agency of Greece &mdash; Cloud Pre-loading</span>
+                  <span class="project-dates">02/2025 &ndash; 08/2025</span>
+                </div>
+                <p class="project-desc">
+                  Cloud portal accelerating cadastral entry validation by giving contractors a dedicated environment to submit deliverables and execute structural and business rule validations.
+                </p>
+                <div class="project-tech">React &middot; Spring &middot; Keycloak &middot; Oracle DB &middot; JasperReports &middot; Azure</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">National Documentation Center &mdash; SDMX Statistics</span>
+                  <span class="project-dates">04/2023 &ndash; 05/2024</span>
+                </div>
+                <p class="project-desc">
+                  Designed and led a new SDMX statistical publishing solution built on <code>.StatSuite</code>, including custom user management, system integrations, and production deployment.
+                </p>
+                <div class="project-tech">.StatSuite &middot; Spring &middot; JPA &middot; React &middot; Docker &middot; PostgreSQL</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Netcompany-Intrasoft -->
+          <article class="role-card">
+            <div class="role-header">
+              <h3 class="role-company">Netcompany-Intrasoft</h3>
+              <span class="role-period">12/2021 &ndash; 02/2023</span>
+            </div>
+            <div class="role-title">Senior JEE Developer &ndash; Team Leader</div>
+
+            <div class="project-grid">
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">NCTS5 &mdash; UK, Sweden, Norway &amp; Ukraine</span>
+                  <span class="project-dates">11/2020 &ndash; 02/2023</span>
+                </div>
+                <p class="project-desc">
+                  New Computerised Transit System enabling traders to submit Common Transit electronic declarations. Led configuration and 3rd-party system integrations for the ERMIS customs product.
+                </p>
+                <div class="project-tech">Microservices &middot; Spring &middot; Quarkus &middot; WS-* &middot; JPA &middot; Kubernetes &middot; Helm Charts &middot; Oracle 19c</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">CDEPS &mdash; North Macedonia Customs</span>
+                  <span class="project-dates">06/2021 &ndash; 02/2023</span>
+                </div>
+                <p class="project-desc">
+                  Centralized Customs Declarations and Excise Processing System digitizing national customs workflows. Led the team migrating to a new application server and delivering new customer requirements.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; JBoss AS &middot; Oracle 11g</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Intrasoft Intl. -->
+          <article class="role-card">
+            <div class="role-header">
+              <h3 class="role-company">Intrasoft Intl.</h3>
+              <span class="role-period">03/2012 &ndash; 11/2021</span>
+            </div>
+            <div class="role-title">Senior JEE Developer &ndash; Team Leader</div>
+
+            <div class="project-grid">
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">ICS2 R1 &mdash; Greek &amp; Romanian Customs</span>
+                  <span class="project-dates">11/2020 &ndash; 11/2021</span>
+                </div>
+                <p class="project-desc">
+                  Led EU Common Repository integration and customs backend implementation for Release 1 of the EU Import Control System 2 in both Greece and Romania.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; JBoss AS &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Trade &amp; Permits Licensing Hub &mdash; Jordan</span>
+                  <span class="project-dates">11/2019 &ndash; 11/2021</span>
+                </div>
+                <p class="project-desc">
+                  Designed and led the implementation team for a national ICT suite issuing trade and trade-related permits for traders in the Hashemite Kingdom of Jordan.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; WebLogic 12c &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">National Electronic Medical Record &mdash; Greek Ministry of Health</span>
+                  <span class="project-dates">01/2016 &ndash; 08/2018</span>
+                </div>
+                <p class="project-desc">
+                  Centralized electronic health record gathering clinical and medical data for hospitalized patients across Greek public hospitals, along with its two-way integration broker.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; WebLogic 12c &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">E-Collection System &mdash; Ministry of Finance, Kuwait</span>
+                  <span class="project-dates">09/2016 &ndash; 12/2017</span>
+                </div>
+                <p class="project-desc">
+                  Implemented core e-Collection services for the State of Kuwait based on Oracle&rsquo;s Public Sector Revenue Management (PSRM) solution.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; WebLogic 12c &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Citizen E-Services (Huduma Centres) &mdash; Kenya</span>
+                  <span class="project-dates">11/2015 &ndash; 09/2016</span>
+                </div>
+                <p class="project-desc">
+                  Designed, implemented, and integrated Government-to-Citizen (G2C) e-services with TIBCO ESB for the national Huduma Portal in Kenya.
+                </p>
+                <div class="project-tech">JEE &middot; AngularJS &middot; WS-* &middot; Spring &middot; TIBCO ESB &middot; WebLogic 12c &middot; Oracle 12c</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Tax Administration System (TAS) &mdash; State of Qatar</span>
+                  <span class="project-dates">01/2013 &ndash; 09/2014</span>
+                </div>
+                <p class="project-desc">
+                  Designed and implemented core modules automating tax payment and administration workflows for the Ministry of Economy and Finance of Qatar.
+                </p>
+                <div class="project-tech">JEE &middot; WS-* &middot; RichFaces &middot; Spring &middot; IBM RSA &middot; WebLogic 11g &middot; Oracle 11g</div>
+              </div>
+            </div>
+
+            <div id="intrasoft-more" class="project-grid hidden-projects">
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Greek e-Procurement System (KIMDIS)</span>
+                  <span class="project-dates">03/2012 &ndash; 06/2014</span>
+                </div>
+                <p class="project-desc">
+                  Designed and implemented the Central Electronic Public Procurement Register collecting, processing, and publishing public procurement data nationwide.
+                </p>
+                <div class="project-tech">JEE &middot; WS-* &middot; RichFaces &middot; Spring &middot; IBM RSA &middot; WebLogic 11g &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">EMR &mdash; Agia Sofia Children&rsquo;s Hospital of Greece</span>
+                  <span class="project-dates">09/2014 &ndash; 12/2015</span>
+                </div>
+                <p class="project-desc">
+                  Implemented the hospital electronic medical record platform and external integration broker for clinical data exchange.
+                </p>
+                <div class="project-tech">JEE &middot; PrimeFaces &middot; WS-* &middot; Spring &middot; WebLogic 12c &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">GSIS Interoperability Digital Services &mdash; Ministry of Finance</span>
+                  <span class="project-dates">07/2015 &ndash; 12/2015</span>
+                </div>
+                <p class="project-desc">
+                  Implemented digital services on Greece&rsquo;s General Secretariat for Information Systems (GSIS) interoperability environment.
+                </p>
+                <div class="project-tech">JEE &middot; JBoss Fuse &middot; AngularJS &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">E-Confiscations &mdash; IKA &amp; Greek Ministry of Finance</span>
+                  <span class="project-dates">07/2014 &ndash; 12/2015</span>
+                </div>
+                <p class="project-desc">
+                  Delivered PKI-secured electronic seizure creation systems for arrears across IKA (Greece&rsquo;s largest social security organization) and the Ministry of Finance &amp; Economics.
+                </p>
+                <div class="project-tech">JEE &middot; PKI &middot; PrimeFaces &middot; Spring &middot; IBM RSA &middot; WebLogic &middot; Oracle 11g</div>
+              </div>
+
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Piraeus Port Authority (PPA) &harr; ICISnet Integration</span>
+                  <span class="project-dates">11/2013 &ndash; 05/2014</span>
+                </div>
+                <p class="project-desc">
+                  Integrated Piraeus Port Authority&rsquo;s internal container terminal platform (<em>expressJ</em>) with Greek Customs&rsquo; ICISnet system.
+                </p>
+                <div class="project-tech">JEE &middot; WS-* &middot; RichFaces &middot; Spring &middot; WebLogic 11g &middot; Oracle 11g</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="expand-btn"
+              data-expand-target="intrasoft-more"
+              data-label-more="+ Show 5 earlier projects at Intrasoft Intl."
+              data-label-less="&minus; Show fewer projects"
+              aria-expanded="false"
+            >
+              + Show 5 earlier projects at Intrasoft Intl.
+            </button>
+          </article>
+
+          <!-- Intracom IT S.A. -->
+          <article class="role-card">
+            <div class="role-header">
+              <h3 class="role-company">Intracom IT S.A.</h3>
+              <span class="role-period">11/2008 &ndash; 03/2012</span>
+            </div>
+            <div class="role-title">Senior JEE Developer</div>
+
+            <div class="project-grid single-col">
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Customs Information System &mdash; Greek Ministry of Finance &amp; Economics</span>
+                  <span class="project-dates">11/2008 &ndash; 03/2012</span>
+                </div>
+                <p class="project-desc">
+                  Led a team of Java developers responsible for the national excise duties subsystem, successfully shipping production milestones <strong>EMCS FS0</strong> (June 2010) and <strong>EMCS FS1</strong> (January 2011).
+                </p>
+                <div class="project-tech">JEE &middot; WS-* &middot; Spring &middot; IBM RSA &middot; Oracle WebLogic 11g &middot; Oracle 11g</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cyberstream Ltd -->
+          <article class="role-card">
+            <div class="role-header">
+              <h3 class="role-company">Cyberstream Ltd.</h3>
+              <span class="role-period">07/2006 &ndash; 10/2008</span>
+            </div>
+            <div class="role-title">JEE Developer</div>
+
+            <div class="project-grid single-col">
+              <div class="project-item">
+                <div class="project-top">
+                  <span class="project-name">Public &amp; Private Sector JEE &amp; Integration Programs</span>
+                  <span class="project-dates">07/2006 &ndash; 10/2008</span>
+                </div>
+                <ul class="compact-list">
+                  <li>Electronic services portal for the Hellenic Ministry of Transport &amp; Communications</li>
+                  <li>Implementation &amp; SAP R/3 upgrade of Professional Repository Software for Sanofi Aventis</li>
+                  <li>Public works evolution monitoring system &amp; pilot e-Services platform for farmers</li>
+                  <li>Citizen e-services for the Municipality of Vrilissia &amp; Cisco Call Manager integration for Skytel Ltd.</li>
+                </ul>
+                <div class="project-tech">JEE &middot; Spring &middot; Seam &middot; JSF &middot; WS-* &middot; Alfresco &middot; jBPM &middot; ArcGIS Server &middot; JasperReports &middot; WebLogic &middot; JBoss &middot; Oracle / SQL Server / MySQL</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Expertise & Certifications -->
+    <section class="section section-divider" id="expertise">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Capabilities &amp; Credentials</span>
+            <h2 class="section-title">Technical Stack &amp; Certifications</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              Cloud, Architecture &amp; DevOps
+            </h3>
+            <div class="pill-cloud">
+              <span class="tag tag-accent">Oracle Cloud (OCI)</span>
+              <span class="tag tag-accent">Microsoft Azure</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Helm Charts</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Terraform</span>
+              <span class="tag">SOA / ESB</span>
+              <span class="tag">WS-*</span>
+              <span class="tag">UML</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              Backend, Identity &amp; Frameworks
+            </h3>
+            <div class="pill-cloud">
+              <span class="tag tag-accent">Java / JEE</span>
+              <span class="tag tag-accent">Spring Framework</span>
+              <span class="tag">Quarkus</span>
+              <span class="tag">Spring Batch</span>
+              <span class="tag">JPA / JDBC</span>
+              <span class="tag">Keycloak</span>
+              <span class="tag">JMS</span>
+              <span class="tag">Quartz</span>
+              <span class="tag">EJB3 / jBPM</span>
+              <span class="tag">Python</span>
+              <span class="tag">Maven</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              </span>
+              Databases, Search &amp; Platforms
+            </h3>
+            <div class="pill-cloud">
+              <span class="tag tag-accent">Oracle Database &amp; Autonomous DB</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Microsoft SQL Server</span>
+              <span class="tag">OpenSearch &amp; Logstash</span>
+              <span class="tag">Oracle WebLogic</span>
+              <span class="tag">JBoss AS / Fuse</span>
+              <span class="tag">Apache Tomcat</span>
+              <span class="tag">Oracle SOA Suite &amp; OSB</span>
+              <span class="tag">OpenLDAP</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </span>
+              Frontend, Reporting &amp; Tooling
+            </h3>
+            <div class="pill-cloud">
+              <span class="tag tag-accent">React</span>
+              <span class="tag">HTML5 / CSS</span>
+              <span class="tag">PrimeFaces / JSF</span>
+              <span class="tag">JasperReports</span>
+              <span class="tag">.StatSuite (SDMX)</span>
+              <span class="tag">CheckMK</span>
+              <span class="tag">Git</span>
+              <span class="tag">Subversion</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 16px;">Certifications</h3>
+
+        <div class="cert-grid">
+          <div class="cert-card">
+            <span class="cert-issuer">Oracle Cloud</span>
+            <div class="cert-name">Oracle Cloud Infrastructure 2025 Architect Associate</div>
+            <span class="cert-date">May 2025</span>
+          </div>
+
+          <div class="cert-card">
+            <span class="cert-issuer">Oracle Cloud &middot; AI</span>
+            <div class="cert-name">Oracle Cloud Infrastructure 2024 Generative AI</div>
+            <span class="cert-date">July 2024</span>
+          </div>
+
+          <div class="cert-card">
+            <span class="cert-issuer">Scrum.org</span>
+            <div class="cert-name">Professional Scrum Master I (PSM I)</div>
+            <span class="cert-date">August 2018</span>
+          </div>
+
+          <div class="cert-card">
+            <span class="cert-issuer">Oracle Certification</span>
+            <div class="cert-name">Oracle Java EE 6 Web Services Developer Certified Expert</div>
+            <span class="cert-date">June 2016</span>
+          </div>
+
+          <div class="cert-card">
+            <span class="cert-issuer">Oracle Master</span>
+            <div class="cert-name">Oracle Certified Master, Java EE 5 Enterprise Architect</div>
+            <span class="cert-date">December 2015</span>
+          </div>
+
+          <div class="cert-card">
+            <span class="cert-issuer">Oracle Certification</span>
+            <div class="cert-name">Oracle Certified Professional, Java SE 6 Programmer</div>
+            <span class="cert-date">December 2012</span>
+          </div>
+        </div>
+
+        <div class="training-bar">
+          <strong>Selected Oracle University Trainings:</strong>
+          Oracle Service Bus 11g: Design &amp; Integrate Services (2014) &middot;
+          Java EE 6: Develop Web Applications with JSF (2013) &middot;
+          Architect Enterprise Applications with Java EE (2013) &middot;
+          Oracle SOA Suite 11g: Build Composite Applications (2012).
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Contact -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Ioannis Margaritis</div>
+          <p style="font-size: 0.92rem; max-width: 40ch; margin: 0;">
+            Head of Development &amp; Solution Architect in Athens, Greece. Writing occasional field notes on software architecture, hardware tinkering, and learning in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#background">Background</a></li>
+            <li><a href="#experience">Work Experience</a></li>
+            <li><a href="#expertise">Expertise &amp; Certifications</a></li>
+            <li><a href="blog/index.html">Blog &amp; Field Notes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:imargariti@gmail.com">imargariti@gmail.com</a></li>
+            <li><a href="https://github.com/margashome" target="_blank" rel="noopener noreferrer">github.com/margashome</a></li>
+            <li><span style="color: var(--text-muted);">Athens, Greece</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Ioannis Margaritis &middot; margashome.github.io</span>
+        <span>Built cleanly with HTML, CSS &amp; vanilla JS &mdash; hosted on GitHub Pages.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

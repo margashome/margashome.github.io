@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breathing New Life Into Decade-Old Motorola Phones — Ioannis Margaritis</title>
+  <meta name="description" content="How two forgotten Moto G smartphones from 2015 and 2016 were transformed into a custom native iPod Classic MP3 player and a clean, de-Googled LineageOS phone—all over a single USB cable.">
+  <meta property="og:title" content="Breathing New Life Into Decade-Old Motorola Phones: From Drawer Junk to Custom iPod &amp; De-Googled LineageOS">
+  <meta property="og:description" content="Turning a 2015 Moto G3 into a 52.8 KB native Java iPod Classic and flashing a 2016 Moto G4 with TWRP, LineageOS 14.1, microG, and F-Droid over USB.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f513f'/%3E%3Cpath d='M16 5L9.5 14h3.2L8 21.5h6.5V27h3v-5.5H24L19.3 14h3.2L16 5z' fill='%23f6f5f0'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L6.5 10.5h3L5 17.5h5.75V22h2.5v-4.5H19l-4.5-7h3L12 2z"/>
+          </svg>
+        </span>
+        <span>Ioannis Margaritis</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="../index.html#background">Background</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#expertise">Expertise</a></li>
+          <li><a href="index.html" class="active">Blog <span class="nav-badge" data-post-count>2</span></a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="container">
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <a href="index.html">Blog</a>
+        <span>/</span>
+        <span>Reviving Decade-Old Motorola Phones</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="post-tags" style="margin-top: 0;">
+          <span class="tag tag-accent">Retro Tech &amp; Android</span>
+          <span class="tag">Android</span>
+          <span class="tag">Motorola</span>
+          <span class="tag">iPod</span>
+          <span class="tag">LineageOS</span>
+          <span class="tag">microG</span>
+          <span class="tag">ADB / Fastboot</span>
+          <span class="tag">AI-Assisted Dev</span>
+        </div>
+
+        <h1>Breathing New Life Into Decade-Old Motorola Phones: From Drawer Junk to Custom iPod &amp; De-Googled LineageOS</h1>
+
+        <div class="article-byline">
+          <span>By <strong style="color: var(--text);">Ioannis Margaritis</strong></span>
+          <span>&middot;</span>
+          <time datetime="2026-12-14">December 14, 2026</time>
+          <span>&middot;</span>
+          <span>6 min read</span>
+        </div>
+      </header>
+
+      <div class="article-layout">
+
+        <!-- Main Article Body -->
+        <article class="prose" data-article-body>
+
+          <p class="lead">
+            Almost everyone has a drawer full of old Android smartphones&mdash;too slow for modern apps, stuck on ancient security patches, and destined to collect dust as e-waste.
+          </p>
+
+          <p>This week, I pulled two classic Motorola workhorses out of retirement:</p>
+
+          <ol>
+            <li>
+              <strong>Motorola Moto G (3rd Gen, 2015 &mdash; <code>MotoG3</code> / <code>osprey</code>)</strong>: 1 GB RAM, 8 GB storage, Android 6.0.1 Marshmallow.
+            </li>
+            <li>
+              <strong>Motorola Moto G4 (4th Gen, 2016 &mdash; <code>XT1622</code> / <code>athene</code>)</strong>: 2 GB RAM, 16 GB storage, Android 7.0 Nougat.
+            </li>
+          </ol>
+
+          <p>
+            Instead of throwing them away, I turned the <strong>Moto G3 into a dedicated iPod Classic</strong> and flashed the <strong>Moto G4 with a clean, de-Googled LineageOS + microG ROM</strong>. Here is how both transformations unfolded&mdash;and the twist that made the whole process feel like magic.
+          </p>
+
+          <!-- Compact Two-Device Overview -->
+          <div class="device-compare">
+            <div class="device-card">
+              <div class="device-badge">2015 &middot; osprey</div>
+              <h4>Moto G (3rd Gen) &rarr; MotoPod Classic</h4>
+              <p>1 GB RAM &middot; 8 GB &middot; Android 6.0.1 &rarr; <strong>52.8 KB</strong> custom native Java iPod launcher with Click Wheel, FM Radio &amp; 3.0 GB free storage.</p>
+            </div>
+            <div class="device-card">
+              <div class="device-badge">2016 &middot; athene</div>
+              <h4>Moto G4 (XT1622) &rarr; LineageOS + microG</h4>
+              <p>2 GB RAM &middot; 16 GB &middot; Android 7.0 &rarr; Unlocked bootloader, official TWRP 3.2.1-0 &amp; de-Googled <strong>LineageOS 14.1</strong> with F-Droid &amp; Aurora.</p>
+            </div>
+          </div>
+
+          <!-- Project 1 -->
+          <h2 id="project-1-motopod">Project 1: Turning a 2015 Moto G3 Into &ldquo;MotoPod Classic&rdquo;</h2>
+
+          <h3>The Starting Point</h3>
+
+          <p>Once connected over ADB, the Moto G3 looked grim:</p>
+
+          <ul>
+            <li><strong>Android 6.0.1 (API 23)</strong>, 32-bit <code>armeabi-v7a</code>, 5&Prime; <code>720x1280</code> screen</li>
+            <li><strong>1 GB RAM</strong> (~900 MB usable)</li>
+            <li><strong>Only 266 MB of free internal storage</strong> out of 8 GB (clogged with old games, downloads, and massive Google Play Services updates)</li>
+          </ul>
+
+          <p>
+            On the bright side, the Moto G3 had two underrated hardware gems: a <strong>3.5 mm headphone jack with a built-in FM Radio</strong> and <strong>Motorola&rsquo;s hardware Audio Effects Equalizer</strong>, plus a microSD slot.
+          </p>
+
+          <h3>Step 1: Deep Cleanup, Debloat &amp; Battery Tuning</h3>
+
+          <p>Before installing anything, the phone was stripped down to the bare essentials:</p>
+
+          <ul>
+            <li>Uninstalled old third-party apps and cleared leftover <code>Download</code>, <code>games</code>, <code>DCIM</code>, and cache folders.</li>
+            <li>Removed 40+ background Google and Motorola bloatware packages (<code>YouTube</code>, <code>Chrome</code>, <code>Maps</code>, <code>Gmail</code>, <code>Google Play Services</code>, <code>Camera</code>, etc.) for user 0 while carefully preserving Bluetooth, MediaProvider, AudioEffects, FM Radio, and core system stability.</li>
+            <li><strong>Result</strong>: Free internal storage jumped from <strong>266 MB to 3.0 GB</strong>&mdash;enough for 600&ndash;750 MP3 tracks even without a microSD card.</li>
+            <li>Enabled <strong>Airplane Mode</strong> while explicitly excluding Bluetooth (<code>airplane_mode_radios cell,wifi,nfc,wimax</code>), killing cellular/Wi-Fi battery drain while keeping wireless headphones and speakers working seamlessly.</li>
+          </ul>
+
+          <h3>Step 2: Building a Custom 53 KB Native iPod Classic Launcher</h3>
+
+          <p>
+            Off-the-shelf modern music players (especially Flutter-based iPod clones) can easily weigh 40+ MB and struggle on 1 GB of RAM. Instead, we built <strong>MotoPod</strong> from scratch as a zero-dependency native Java Android app&mdash;compiled directly from the command line using JDK 17 and the Android SDK build tools (<code>aapt2</code>, <code>javac</code>, <code>d8</code>, <code>zipalign</code>, and <code>apksigner</code> with v1+v2 signing for Android 6.0).
+          </p>
+
+          <p>The final signed APK came in at just <strong>52.8 KB</strong>.</p>
+
+          <p>Despite its tiny footprint, <strong>MotoPod</strong> packs the full nostalgic iPod Classic experience:</p>
+
+          <ul>
+            <li>
+              <strong>True Home Launcher (<code>CATEGORY_HOME</code>)</strong>: Boots straight into the iPod UI and intercepts the Home button, running edge-to-edge in sticky immersive mode (no Android status bar or navigation bar in sight).
+            </li>
+            <li>
+              <strong>Functional Click Wheel</strong>: Real circular thumb-tracking (<code>atan2</code> angle accumulation) with haptic vibration and a <strong>synthesized 3.5 ms piezo mechanical clicker sound</strong> via <code>AudioTrack</code>. Spin to scroll menus or adjust volume on the Now Playing screen; hold <code>&#9197;</code> / <code>&#9198;</code> to scrub &plusmn;10 seconds.
+            </li>
+            <li>
+              <strong>Classic 7-Row Split-Screen Menu</strong>: <code>Music</code> (Songs, Artists, Albums, Folders, Recently Added), <code>Shuffle Songs</code>, <code>Now Playing</code>, <code>FM Radio</code>, <code>Flashlight</code>, <code>Settings</code>, and <code>About</code>&mdash;all fitting on screen with zero scrolling.
+            </li>
+            <li>
+              <strong>4 Metallic Themes</strong>: Classic Silver, Space Black, Classic White, and U2 Black &amp; Red.
+            </li>
+            <li>
+              <strong>Hardware-Native Extras</strong>:
+              <ul>
+                <li>Background foreground <code>PlaybackService</code> with <code>MediaSession</code> (Bluetooth AVRCP track info &amp; headset button controls, lockscreen controls, and instant auto-pause when headphones are unplugged).</li>
+                <li>Direct integration with <strong>Motorola Audio Effects (Equalizer)</strong> and the built-in <strong>FM Radio</strong>.</li>
+                <li>A one-tap <strong>Flashlight</strong> toggle (<code>CameraManager.setTorchMode</code>) right on the main menu that stays on even when the screen turns off.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <p>
+            Hiding the stock Google launcher (<code>pm hide com.google.android.launcher</code>) locked the phone cleanly into MotoPod&mdash;100% reversible with a single ADB command&mdash;and live screenshots pulled straight over ADB verified every pixel of the UI and playback engine. After loading 10 Creative Commons grunge/alternative rock tracks with album covers, the 2015 Moto G3 felt snappy, purposeful, and genuinely fun to use again.
+          </p>
+
+          <!-- Project 2 -->
+          <h2 id="project-2-lineageos">Project 2: Giving a 2016 Moto G4 a De-Googled LineageOS Life</h2>
+
+          <p>
+            Next up was the <strong>Motorola Moto G4 (<code>XT1622</code> / <code>athene</code>)</strong>, running an aging Android 7.0 stock build from April 2018.
+          </p>
+
+          <h3>Step 1: Inspection &amp; Bootloader Unlock</h3>
+
+          <p>Over ADB, we confirmed the exact hardware profile:</p>
+
+          <ul>
+            <li><strong>Retail EU <code>XT1622</code></strong> (<code>reteu</code>, <code>cid: 0x0032</code>&mdash;not carrier-locked)</li>
+            <li>Snapdragon 617 (<code>msm8952</code>), 2 GB RAM, 16 GB storage, Full HD display</li>
+            <li><code>OEM Unlocking</code> already enabled (<code>sys.oem_unlock_allowed = 1</code>)</li>
+          </ul>
+
+          <p>
+            After sorting out the Windows Fastboot USB driver (<code>Motorola - AndroidUsbDeviceClass</code>), we rebooted into Fastboot, extracted the unique device string via <code>fastboot oem get_unlock_data</code>, retrieved the official 20-character key from Motorola&rsquo;s bootloader unlock portal, and unlocked the bootloader (<code>securestate: flashing_unlocked</code>).
+          </p>
+
+          <h3>Step 2: Official TWRP &amp; The Classic <code>/data</code> Formatting Quirk</h3>
+
+          <p>
+            We downloaded and verified the official <strong>TWRP 3.2.1-0 (<code>athene</code>)</strong> recovery image, flashed it via Fastboot, and booted straight into TWRP&rsquo;s ADB recovery shell.
+          </p>
+
+          <p>
+            For maximum stability and speed on 2 GB of RAM&mdash;with <strong>zero Google bloat</strong>&mdash;we chose an updated community build of <strong>LineageOS 14.1</strong> tested specifically on <code>XT1622</code>, featuring:
+          </p>
+
+          <ul>
+            <li><strong>Android 7.1.2 Nougat</strong> with <code>SELinux: Enforcing</code> and security patches through <strong>April 2022</strong></li>
+            <li><strong>microG</strong> (open-source Google Services replacement)</li>
+            <li><strong>F-Droid</strong> &amp; <strong>Aurora Store</strong> (open-source apps + anonymous Play Store downloads)</li>
+            <li><strong>Bromite WebView</strong> and an Acoustic Echo Cancellation fix for voice calls</li>
+          </ul>
+
+          <div class="bug-card">
+            <h3><span class="bug-num">Recovery Quirk</span> Fixing <code>Failed to mount '/data' (Invalid argument)</code></h3>
+            <p>
+              During the wipe stage, TWRP hit a classic post-unlock Moto G4 snag: <code>Failed to mount '/data' (Invalid argument)</code>. Formatting <code>userdata</code> cleanly over TWRP&rsquo;s ADB shell as <code>ext4</code> while reserving the 16 KB encryption footer solved it immediately:
+            </p>
+            <pre><code class="language-sh">make_ext4fs -l -16384 -a /data /dev/block/bootdevice/by-name/userdata</code></pre>
+            <div class="bug-fix">
+              <p>
+                From there, pushing the 399.5 MB ROM, flashing via <code>twrp install</code>, wiping caches, and rebooting took less than two minutes&mdash;returning <code>script succeeded: result was [1.000000]</code> and booting cleanly into a fresh, fast, de-Googled LineageOS setup.
+              </p>
+            </div>
+          </div>
+
+          <!-- Final Thoughts -->
+          <h2 id="final-thoughts">Final Thoughts</h2>
+
+          <div class="reflection-box">
+            <p>
+              What stood out most about both of these projects wasn&rsquo;t just that a 2015 Moto G3 now works as a tactile iPod Classic with a Click Wheel, FM Radio, and Flashlight&mdash;or that a 2016 Moto G4 is running a clean, de-Googled LineageOS build with microG and F-Droid.
+            </p>
+            <p>
+              It was <strong>how effortlessly it all happened</strong>: I did the whole job <strong>just by connecting the mobile phones to USB</strong>.
+            </p>
+            <p>
+              No manually hunting through dozens of forum threads for compatible toolchains, no wrestling with Gradle configurations, no squinting at tiny TWRP touch menus, and no guessing which system packages are safe to remove. With nothing more than a USB cable plugged into my PC and USB debugging enabled, everything&mdash;hardware diagnostics, debloating, writing and compiling a custom 53 KB native Android app, verifying live UI screenshots, unlocking the bootloader, flashing TWRP, fixing an unmountable <code>/data</code> partition, installing LineageOS, and generating full admin documentation&mdash;happened straight over the wire.
+            </p>
+            <p>
+              If you still have old Android phones sitting in a drawer, grab a USB cable before you recycle them. With the right tools at the other end of the cord, there is still plenty of life left in that hardware.
+            </p>
+          </div>
+
+          <!-- Previous / Next Entry Navigation -->
+          <nav class="post-nav" aria-label="More blog entries">
+            <a class="post-nav-card" href="tello-pilot-ps5-dualsense.html">
+              <span class="post-nav-label">&larr; Previous Entry</span>
+              <span class="post-nav-title">Building My Own DJI Tello Android Flight App &mdash; And Flying It with a PS5 DualSense Controller</span>
+            </a>
+          </nav>
+
+          <!-- Author Card -->
+          <div class="author-card">
+            <div class="author-info">
+              <h3>Written by Ioannis Margaritis</h3>
+              <p>
+                Head of Development &amp; Solution Architect in Athens, Greece. Designing cloud and enterprise Java systems by day; exploring mountain forests and tinkering with hardware &amp; AI by weekend.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-secondary" href="index.html">&larr; All Blog Entries</a>
+              <a class="btn btn-primary" href="../index.html#background">About Me</a>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Sticky Desktop Table of Contents -->
+        <aside class="toc" aria-label="On this page">
+          <div class="toc-title">On This Page</div>
+          <ul>
+            <li><a href="#project-1-motopod">Project 1: MotoPod Classic</a></li>
+            <li><a href="#project-2-lineageos">Project 2: De-Googled Moto G4</a></li>
+            <li><a href="#final-thoughts">Final Thoughts</a></li>
+          </ul>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+        <span>&copy; Ioannis Margaritis &middot; margashome.github.io</span>
+        <span>
+          <a href="../index.html">Home</a> &middot;
+          <a href="index.html">Blog</a> &middot;
+          <a href="https://github.com/margashome" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/posts.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
