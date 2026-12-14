@@ -1190,9 +1190,20 @@ code {
   margin-bottom: 0.55rem;
 }
 
-.prose li > ul {
+.prose li > ul,
+.prose li > ol {
   margin-top: 0.45rem;
   margin-bottom: 0.35rem;
+}
+
+.prose blockquote {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--bg-tint);
+  color: var(--text);
+  font-style: italic;
 }
 
 .prose strong {
@@ -1225,10 +1236,17 @@ code {
   font-size: 0.86rem;
 }
 
-/* Two-Device Comparison Strip */
+/* Two-Device / Three-Phase Comparison Strip */
 .device-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin: 24px 0;
 }
@@ -1755,6 +1773,7 @@ code {
   .skills-grid,
   .cert-grid,
   .device-compare,
+  .phase-strip,
   .footer-grid {
     grid-template-columns: 1fr;
   }
