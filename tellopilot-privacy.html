@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TelloPilot — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for TelloPilot Android drone flight controller (io.github.margashome.tellopilot). 100% offline on-device operation with zero data collection.">
+  <style>
+    :root {
+      --bg: #0b111b;
+      --surface: #121b2b;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 2rem 1rem 4rem;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ok);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-top: 1.8rem;
+      margin-bottom: 0.55rem;
+    }
+    p, li {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 1.3rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .summary-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 0.95rem 1.15rem;
+      border-radius: 8px;
+      margin: 1.25rem 0;
+    }
+    footer {
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">100% Offline · Zero Data Collection</span>
+    <h1>Privacy Policy for TelloPilot</h1>
+    <div class="meta">
+      <strong>Application:</strong> TelloPilot (<code>io.github.margashome.tellopilot</code>)<br>
+      <strong>Developer:</strong> Ioannis Margaritis<br>
+      <strong>Effective Date:</strong> December 23, 2026
+    </div>
+
+    <div class="summary-box">
+      <strong>Short version:</strong> TelloPilot operates 100% locally on your Android device. It does <strong>not</strong> collect, transmit, sell, or share any personal data, location data, video frames, photos, or analytics with the developer or any third party.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <p>
+      <strong>We do not collect any personal or usage data.</strong> TelloPilot has no user accounts, no cloud backend, no advertising SDKs, and no third-party analytics or crash-tracking SDKs. All flight preferences (such as stick mode, sensitivity, units, and HUD toggles) are stored exclusively in local Android <code>SharedPreferences</code> on your device.
+    </p>
+
+    <h2>2. Local Drone Communication &amp; Wi-Fi Permissions</h2>
+    <p>
+      TelloPilot communicates directly over your phone's local Wi-Fi network with your Ryze Tello drone (local IP <code>192.168.10.1</code> over UDP) to transmit flight commands and receive live video and telemetry. To make this work reliably on Android, the app requests:
+    </p>
+    <ul>
+      <li><strong>Network &amp; Wi-Fi State (<code>INTERNET</code>, <code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>CHANGE_NETWORK_STATE</code>):</strong> Used solely to bind UDP sockets to the drone's local Wi-Fi access point (<code>TELLO-XXXXXX</code>) and keep a low-latency Wi-Fi lock during flight. No data is sent to remote internet servers.</li>
+      <li><strong>Nearby Wi-Fi Devices (<code>NEARBY_WIFI_DEVICES</code> with <code>neverForLocation</code>) &amp; Fine Location on Android 12 and below (<code>ACCESS_FINE_LOCATION</code>, <code>maxSdkVersion="32"</code>):</strong> Required by Android to discover and identify the connected local <code>TELLO-XXXXXX</code> Wi-Fi SSID. TelloPilot never reads GPS coordinates, never tracks your physical location, and never stores or transmits location data.</li>
+    </ul>
+
+    <h2>3. Photos, Videos &amp; In-App Media Gallery</h2>
+    <p>
+      TelloPilot requests media permissions (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, and legacy storage permissions on Android 12 and below) exclusively so you can:
+    </p>
+    <ul>
+      <li>Save photos and MP4 videos captured from your drone's camera into your device's local <code>Pictures/TelloPilot</code> and <code>Movies/TelloPilot</code> albums via Android MediaStore.</li>
+      <li>Browse, preview, play back, delete, or manually share your captured drone photos and videos inside the built-in Tello Media Gallery.</li>
+    </ul>
+    <p>
+      Your photos and videos remain strictly on your device unless you explicitly choose to share a file using the Android Share Sheet.
+    </p>
+
+    <h2>4. Offline On-Device AI &amp; Computer Vision</h2>
+    <p>
+      Optional AI features (Face / Person Follow, Tap-to-Track, and Gesture Selfie) use bundled, offline on-device models (Google ML Kit Face Detection and Pose Detection) and a local visual patch tracker. All video frames are processed strictly in temporary device memory (RAM) in real time and immediately discarded. TelloPilot does <strong>not</strong> perform facial recognition (identifying individuals), does <strong>not</strong> store biometric identifiers or face templates, and never uploads images or frames off your device.
+    </p>
+
+    <h2>5. Third-Party Services &amp; Hardware Disclaimer</h2>
+    <p>
+      TelloPilot does not integrate any third-party advertising networks or tracking services. TelloPilot is an independent, unofficial third-party flight controller for compatible Ryze Tello drones and is not affiliated with, endorsed by, or sponsored by DJI, Ryze Tech, or Sony Interactive Entertainment.
+    </p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      TelloPilot is not directed to children under the age of 13 and does not knowingly collect personal information from anyone, including children.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      If this Privacy Policy is updated in a future release, the updated version and effective date will be posted on this page.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      If you have any questions about this Privacy Policy or TelloPilot, please contact:<br>
+      <strong>Ioannis Margaritis</strong> — <a href="mailto:imargariti@gmail.com">imargariti@gmail.com</a>
+    </p>
+
+    <footer>
+      <span>&copy; 2026 Ioannis Margaritis</span>
+      <a href="index.html">&larr; Back to margashome.github.io</a>
+    </footer>
+  </main>
+</body>
+</html>
